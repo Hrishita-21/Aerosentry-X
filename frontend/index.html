@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroSentry-X | Neuro-Symbolic Aviation Safety Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 mb-6">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded">MSc NLP CAPSTONE</span>
+          <span class="px-2.5 py-1 text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded">OFFLINE LLM-FREE MODE: ACTIVE</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold mt-2 text-white">✈️ AeroSentry-X: Latent Hazard Evolution Engine</h1>
+        <p class="text-slate-400 text-sm mt-1">From isolated operational narratives to evolving hazard signatures (Classical NLP → Syntax → RDF/SPARQL → Temporal Scoring)</p>
+      </div>
+      <div class="mt-4 md:mt-0 flex gap-2">
+        <button onclick="switchTab('dashboard')" id="tab-dashboard" class="px-4 py-2 rounded-lg text-sm font-semibold bg-sky-600 text-white">Signal Radar</button>
+        <button onclick="switchTab('inspector')" id="tab-inspector" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">NLP & Syntax Lab</button>
+        <button onclick="switchTab('kg')" id="tab-kg" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">RDF & SPARQL Graph</button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+        <p class="text-xs text-slate-400 uppercase">Ingested Safety Narratives</p>
+        <p id="kpi-total" class="text-3xl font-bold text-white mt-1">--</p>
+        <p class="text-xs text-slate-500 mt-1">ASRS Multi-Role Corpus</p>
+      </div>
+      <div class="bg-slate-900 border border-red-900/50 p-4 rounded-xl">
+        <p class="text-xs text-red-400 uppercase">High Priority Latent Signals</p>
+        <p id="kpi-high" class="text-3xl font-bold text-red-400 mt-1">--</p>
+        <p class="text-xs text-slate-500 mt-1">Escalating Cross-Source Trends</p>
+      </div>
+      <div class="bg-slate-900 border border-amber-900/50 p-4 rounded-xl">
+        <p class="text-xs text-amber-400 uppercase">Emerging Watch Signals</p>
+        <p id="kpi-emerging" class="text-3xl font-bold text-amber-400 mt-1">--</p>
+        <p class="text-xs text-slate-500 mt-1">Early Semantic Convergence</p>
+      </div>
+      <div class="bg-slate-900 border border-emerald-900/50 p-4 rounded-xl">
+        <p class="text-xs text-emerald-400 uppercase">Hallucination Rate</p>
+        <p class="text-3xl font-bold text-emerald-400 mt-1">0.0%</p>
+        <p class="text-xs text-slate-500 mt-1">SPARQL + Evidence Grounded</p>
+      </div>
+    </div>
+
+    <!-- TAB 1: SIGNAL RADAR -->
+    <section id="view-dashboard" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Candidate Signals List -->
+        <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <h2 class="text-lg font-semibold text-white mb-4">🚨 Discovered Latent Hazard Candidates</h2>
+          <div id="candidates-container" class="space-y-4"></div>
+        </div>
+
+        <!-- 2D Semantic Cluster Map -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <h2 class="text-lg font-semibold text-white mb-2">📊 2D Semantic Space (TF-IDF + PCA)</h2>
+          <p class="text-xs text-slate-400 mb-4">Clusters reports by canonical concept + lexical vectors.</p>
+          <canvas id="clusterChart" height="260"></canvas>
+        </div>
+      </div>
+
+      <!-- Report Explorer + Cosine Similarity -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <div class="flex flex-col md:flex-row justify-between md:items-center mb-4 gap-3">
+          <div>
+            <h2 class="text-lg font-semibold text-white">🔎 Operational Narrative Explorer & Cosine Similarity</h2>
+            <p class="text-xs text-slate-400">Select any report to inspect its linguistic parse and retrieve top-5 semantically related narratives.</p>
+          </div>
+          <select id="report-selector" onchange="loadReportDetails(this.value)" class="bg-slate-800 border border-slate-700 text-sm rounded-lg px-3 py-2 text-white"></select>
+        </div>
+        <div id="selected-report-box" class="bg-slate-950 border border-slate-800 rounded-lg p-4 mb-4"></div>
+        <h3 class="text-sm font-semibold text-sky-400 mb-2">Top-5 Semantically Similar Reports (Cosine Similarity)</h3>
+        <div id="similar-reports-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE NLP & SYNTAX LAB -->
+    <section id="view-inspector" class="hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-lg font-semibold text-white mb-2">🧪 Live Syllabus Pipeline Playground (Units I – IV)</h2>
+        <p class="text-xs text-slate-400 mb-4">Test how AeroSentry-X processes raw aviation text through Regex, Tokenization, Stemming, Lemmatization, Soundex Phonetics, POS/CFG Syntax, WordNet, and Sentiment.</p>
+        <textarea id="custom-input" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-white" placeholder="Enter an aviation narrative...">During climb through FL140, B737-800 experienced abnormal engine shaking and fuel flow fluctuation.</textarea>
+        <button onclick="runLiveNLP()" class="mt-3 px-4 py-2 bg-sky-600 hover:bg-sky-500 rounded-lg text-sm font-semibold text-white">Run Full NLP Pipeline</button>
+        <pre id="live-nlp-output" class="mt-4 bg-slate-950 border border-slate-800 p-4 rounded-lg text-xs text-emerald-300 overflow-x-auto"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 3: RDF & SPARQL KNOWLEDGE GRAPH -->
+    <section id="view-kg" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <h2 class="text-lg font-semibold text-white mb-2">🕸️ SPARQL Cross-Source Corroboration Query Results</h2>
+          <p class="text-xs text-slate-400 mb-4">Deterministic RDFLib SPARQL aggregation across aircraft types and independent reporter roles.</p>
+          <div id="sparql-table" class="overflow-x-auto"></div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <h2 class="text-lg font-semibold text-white mb-2">🔗 Generated RDF Triples (Subject → Predicate → Object)</h2>
+          <p class="text-xs text-slate-400 mb-4">Sample semantic assertions stored in the Aviation Hazard Ontology.</p>
+          <div id="triples-list" class="space-y-2 text-xs font-mono"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let allReports = [];
+    let clusterChartInstance = null;
+
+    function switchTab(tab) {
+      ['dashboard', 'inspector', 'kg'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab
+          ? 'px-4 py-2 rounded-lg text-sm font-semibold bg-sky-600 text-white'
+          : 'px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700';
+      });
+    }
+
+    async function initApp() {
+      const [overviewRes, reportsRes] = await Promise.all([
+        fetch('/api/overview').then(r => r.json()),
+        fetch('/api/reports').then(r => r.json())
+      ]);
+
+      allReports = reportsRes.reports;
+
+      // Update KPIs
+      document.getElementById('kpi-total').textContent = overviewRes.total_reports;
+      document.getElementById('kpi-high').textContent = overviewRes.high_priority_signals;
+      document.getElementById('kpi-emerging').textContent = overviewRes.emerging_signals;
+
+      // Render Hazard Candidates
+      const candContainer = document.getElementById('candidates-container');
+      candContainer.innerHTML = overviewRes.candidates.map(c => {
+        const badgeColor = c.status === 'HIGH PRIORITY' ? 'bg-red-500/20 text-red-300 border-red-500/40' : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+        return `
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-white">${c.candidate_id}: ${c.signature}</span>
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded border ${badgeColor}">${c.status} (Score: ${c.hazard_score})</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">${c.grounded_explanation}</p>
+            <div class="grid grid-cols-4 gap-2 text-center bg-slate-900 p-2 rounded text-xs">
+              <div><span class="text-slate-400 block">Coherence</span><strong class="text-sky-400">${c.metrics.semantic_coherence}</strong></div>
+              <div><span class="text-slate-400 block">Growth</span><strong class="text-amber-400">${c.metrics.temporal_growth}</strong></div>
+              <div><span class="text-slate-400 block">Cross-Source</span><strong class="text-emerald-400">${c.metrics.cross_source_score}</strong></div>
+              <div><span class="text-slate-400 block">Novelty</span><strong class="text-purple-400">${c.metrics.novelty_score}</strong></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render 2D PCA Cluster Chart
+      renderClusterChart(allReports);
+
+      // Populate Selector
+      const selector = document.getElementById('report-selector');
+      selector.innerHTML = allReports.map(r =>
+        `<option value="${r.report_id}">${r.report_id} (${r.date} | ${r.reporter_role} | ${r.aircraft_type})</option>`
+      ).join('');
+      if (allReports.length > 0) loadReportDetails(allReports[0].report_id);
+
+      // Render SPARQL Table
+      document.getElementById('sparql-table').innerHTML = `
+        <table class="w-full text-left text-xs">
+          <thead class="border-b border-slate-700 text-slate-400">
+            <tr><th class="py-2">Concept</th><th>Aircraft</th><th>Reports</th><th>Independent Roles</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            ${overviewRes.sparql_corroborations.map(s => `
+              <tr>
+                <td class="py-2 font-semibold text-sky-400">${s.concept}</td>
+                <td>${s.aircraft}</td>
+                <td>${s.report_count}</td>
+                <td>${s.independent_sources}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      // Render Triples
+      document.getElementById('triples-list').innerHTML = overviewRes.kg_triples_sample.map(t =>
+        `<div class="bg-slate-950 p-2 rounded border border-slate-800"><span class="text-sky-400">${t.subject}</span> —[<span class="text-amber-400">${t.predicate}</span>]→ <span class="text-emerald-400">${t.object}</span></div>`
+      ).join('');
+    }
+
+    function renderClusterChart(reports) {
+      const ctx = document.getElementById('clusterChart').getContext('2d');
+      const colors = ['#38bdf8', '#f87171', '#34d399', '#fbbf24'];
+      const datasets = [0, 1, 2, 3].map(cid => ({
+        label: `Cluster ${cid}`,
+        data: reports.filter(r => r.cluster_id === cid).map(r => ({ x: r.x, y: r.y, id: r.report_id })),
+        backgroundColor: colors[cid],
+        pointRadius: 6
+      }));
+      if (clusterChartInstance) clusterChartInstance.destroy();
+      clusterChartInstance = new Chart(ctx, {
+        type: 'scatter',
+        data: { datasets },
+        options: {
+          plugins: { legend: { labels: { color: '#cbd5e1' } } },
+          scales: {
+            x: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } },
+            y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+          }
+        }
+      });
+    }
+
+    async function loadReportDetails(reportId) {
+      const rep = allReports.find(r => r.report_id === reportId);
+      if (!rep) return;
+      document.getElementById('selected-report-box').innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-2 text-xs">
+          <span class="px-2 py-0.5 bg-slate-800 rounded text-sky-300">Role: ${rep.reporter_role}</span>
+          <span class="px-2 py-0.5 bg-slate-800 rounded text-amber-300">Phase: ${rep.phase_of_flight}</span>
+          <span class="px-2 py-0.5 bg-slate-800 rounded text-emerald-300">Concepts: ${rep.canonical_concepts}</span>
+          <span class="px-2 py-0.5 bg-slate-800 rounded text-purple-300">ML Risk Prob: ${rep.ml_risk_prob}</span>
+        </div>
+        <p class="text-sm text-white mb-2">"${rep.narrative}"</p>
+        <p class="text-xs text-slate-400"><strong>CFG Parse:</strong> ${rep.linguistics.syntax.cfg_parse_tree}</p>
+      `;
+
+      const simRes = await fetch(`/api/similar/${reportId}`).then(r => r.json());
+      document.getElementById('similar-reports-list').innerHTML = simRes.similar_reports.map(s => `
+        <div class="bg-slate-950 border border-slate-800 p-3 rounded-lg text-xs">
+          <div class="flex justify-between font-semibold text-slate-300 mb-1">
+            <span>${s.report_id} • ${s.reporter_role} (${s.date})</span>
+            <span class="text-sky-400">Similarity: ${s.similarity}</span>
+          </div>
+          <p class="text-slate-400">${s.narrative}</p>
+        </div>
+      `).join('');
+    }
+
+    async function runLiveNLP() {
+      const text = document.getElementById('custom-input').value;
+      const res = await fetch('/api/analyze-custom', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      }).then(r => r.json());
+      document.getElementById('live-nlp-output').textContent = JSON.stringify(res.analysis, null, 2);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

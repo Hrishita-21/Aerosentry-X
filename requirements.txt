@@ -1,0 +1,11 @@
+fastapi==0.115.0
+uvicorn==0.30.6
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.1
+nltk==3.9.1
+textblob==0.18.0.post0
+vaderSentiment==3.3.2
+rdflib==7.0.0
+networkx==3.3
+pydantic==2.9.0
